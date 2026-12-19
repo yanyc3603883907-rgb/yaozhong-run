@@ -26,6 +26,9 @@ a,button{font:inherit;color:inherit;margin:8px;border:none;background:none;text-
 <noscript>请开启 JavaScript 后再试。</noscript></main>
 <script>
 (async function(){
+ if('serviceWorker' in navigator&&window.isSecureContext){
+  try{navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})}catch(e){}
+ }
  const sha='c0bbce1ea69e49c4f2cdf42c3b113c2c4bf7cfbdf1ce20c777bcba80340f8ff9', size=344865, decoder=new TextDecoder(), secure=!!(window.crypto&&crypto.subtle);
  const local='./assets/game.html?v='+sha.slice(0,16);
  const sources={"tgz":"https://registry.npmmirror.com/@feilciathegoat/yaozhong-run/-/yaozhong-run-1.0.0.tgz","raw":"https://unpkg.com/@feilciathegoat/yaozhong-run@1.0.0/assets/game.html"};
