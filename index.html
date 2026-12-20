@@ -30,9 +30,10 @@ a,button{font:inherit;color:inherit;margin:8px;border:none;background:none;text-
  if('serviceWorker' in navigator&&window.isSecureContext){
   try{navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})}catch(e){}
  }
- const sha='c7fc60cde6611b3ee2fbd872aef3cdd068881886a46dff0bb04568abe41413a5', size=355974, decoder=new TextDecoder(), secure=!!(window.crypto&&crypto.subtle);
+ const sha='2856436d0096e3e03d2f30dc84f2cd7931d2c2de0c2bb2c7c9d6015e853ca9bc', size=356171, decoder=new TextDecoder(), secure=!!(window.crypto&&crypto.subtle);
  const local='./assets/game.html?v='+sha.slice(0,16);
  const sources={"tgz":"https://registry.npmmirror.com/@feilciathegoat/yaozhong-run/-/yaozhong-run-1.0.2.tgz","raw":"https://unpkg.com/@feilciathegoat/yaozhong-run@1.0.2/assets/game.html"};
+ const touch="<style>#app[data-design=field][data-mode=duel] #hero-nav{top:calc(58% - 22px)}\n#app[data-design=field].compact #pickers{width:40%}\n#app[data-design=folio].compact .ability{max-width:91%}\n</style>\r\n",bundleSize=355974;
  const controllers=[], timers=[];
  let done=false,cache;
  const key=new URL(local,location.href).href;
@@ -48,6 +49,9 @@ a,button{font:inherit;color:inherit;margin:8px;border:none;background:none;text-
  }
  async function accept(bytes,source){
   if(done)return;
+  if(touch&&bytes.length===bundleSize){
+   bytes=new TextEncoder().encode(decoder.decode(bytes).replace('</head>',touch+'</head>'))
+  }
   if(bytes.length!==size)throw Error();
   if(secure){
    const hash=await crypto.subtle.digest('SHA-256',bytes);
@@ -74,7 +78,7 @@ a,button{font:inherit;color:inherit;margin:8px;border:none;background:none;text-
    const length=parseInt(decoder.decode(buf.subarray(i+124,i+136)),8);
    if(!(length>=0)||i+512+length>n)throw Error();
    i+=512;
-   if(file==='package/assets/game.html'&&length===size)return buf.slice(i,i+length);
+   if(file==='package/assets/game.html'&&length===bundleSize)return buf.slice(i,i+length);
    i+=Math.ceil(length/512)*512
   }
   throw Error()
